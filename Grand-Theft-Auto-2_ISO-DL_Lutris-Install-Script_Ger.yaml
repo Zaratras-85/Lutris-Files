@@ -1,0 +1,95 @@
+description: Installiere GTA2 mit DirectPlay-Unterstützung für den Mehrspielermodus & NoCD Fix
+game_slug: grand-theft-auto-2
+gogslug: ''
+humblestoreid: ''
+installer_slug: grand-theft-auto-2-cd
+name: Grand Theft Auto II
+slug: grand-theft-auto-2-cd
+steamid: 12180
+version: CD Download Deutsch
+year: 1999
+notes: "## Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
+  \nScript downloadet & installiert automatisch"
+runner: wine
+script:
+  files:
+  - GameCD: https://archive.org/download/gta2_german/gta2_german.zip
+  - Tools: https://github.com/legluondunet/mlls-tools/raw/refs/heads/master/cdrtools/bchunk.7z
+  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-2/gta2.zip
+  game:
+    arch: win32
+    exe: drive_c/Program Files/GTA2/gta2.exe
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      arch: win32
+      name: create_prefix
+      prefix: $GAMEDIR
+  - task:
+      arch: win32
+      app: directplay
+      description: Installiere directplay für Multiplayer Support
+      name: winetricks
+      prefix: $GAMEDIR
+      silent: true
+  - extract:
+      dst: $CACHE/gta2_cd
+      src: GameCD
+  - extract:
+      dst: $CACHE/bchunk_tool
+      src: Tools
+  - execute:
+      command: |
+        set -e
+        SRC_DIR="$CACHE/gta2_cd"
+        TOOL_DIR="$CACHE/bchunk_tool"
+        MNT_DIR="$CACHE/gta2_iso_mount"
+        mkdir -p "$MNT_DIR"
+
+        BIN_FILE=$(find "$SRC_DIR" -iname '*.bin' -type f | head -n1)
+        CUE_FILE=$(find "$SRC_DIR" -iname '*.cue' -type f | head -n1)
+        test -n "$BIN_FILE" && test -n "$CUE_FILE"
+
+        if command -v bchunk >/dev/null 2>&1; then
+          BCHUNK_CMD="bchunk"
+        else
+          BCHUNK_CMD=$(find "$TOOL_DIR" -maxdepth 3 -type f -executable -name 'bchunk*' | head -n1)
+        fi
+        test -n "$BCHUNK_CMD"
+
+        "$BCHUNK_CMD" "$BIN_FILE" "$CUE_FILE" "$SRC_DIR/gta2_"
+        ISO_FILE=$(find "$SRC_DIR" -iname 'gta2_*.iso' -type f | head -n1)
+        test -n "$ISO_FILE"
+
+        if command -v udisksctl >/dev/null 2>&1; then
+          LOOP_DEV=$(udisksctl loop-setup -r -f "$ISO_FILE" | awk '/\/dev\/loop/{gsub(/[^a-z0-9\/]/,"",$NF); print $NF}' | tail -n1)
+          echo "$LOOP_DEV" > "$CACHE/gta2_loop_dev"
+          MOUNT_POINT=$(udisksctl mount -o ro -b "$LOOP_DEV" | awk '{print $NF}')
+          ln -sfn "$MOUNT_POINT" "$MNT_DIR/disc"
+        elif command -v fuseiso >/dev/null 2>&1; then
+          mkdir -p "$MNT_DIR/raw"
+          fuseiso "$ISO_FILE" "$MNT_DIR/raw"
+          ln -sfn "$MNT_DIR/raw" "$MNT_DIR/disc"
+        else
+          echo "Weder udisksctl noch fuseiso gefunden" >&2
+          exit 127
+        fi
+  - task:
+      arch: win32
+      executable: $CACHE/gta2_iso_mount/disc/Autorun.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - execute:
+      command: |
+        set -e
+        MNT_DIR="$CACHE/gta2_iso_mount"
+        if [ -f "$CACHE/gta2_loop_dev" ]; then
+          udisksctl unmount -b "$(cat "$CACHE/gta2_loop_dev")" || true
+          udisksctl loop-delete -b "$(cat "$CACHE/gta2_loop_dev")" || true
+        else
+          fusermount -u "$MNT_DIR/raw" || true
+        fi
+        rm -rf "$MNT_DIR" "$CACHE/gta2_loop_dev" "$CACHE/gta2_cd" "$CACHE/bchunk_tool"
+  - extract:
+      dst: $GAMEDIR/drive_c/Program Files/GTA2/
+      src: NoCD
