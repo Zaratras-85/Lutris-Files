@@ -7,13 +7,10 @@ WINE Digital + d2dx version
 Wähle deine bevorzugte Sprache während der Installation.
 Choose your preferred language during installation.
 
-
 Diablo II
 4XBTWPZDGY678CK4HHETWEFG77
 
 https://lutris.net/games/diablo-ii/
-
-
 
 Diablo II - Lord of Destruction
 VH9GPN28R67FRX49PP7ZPHX6NJ
@@ -22,3 +19,4 @@ https://lutris.net/games/diablo-ii-lord-of-destruction/
 
 
 @ Keys from: https://oramatree.weebly.com/diablo-2-cd-key-generator-26-character.html
+Lutris Installer works @wine-ge-8-26-x86_64
