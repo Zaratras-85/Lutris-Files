@@ -1,0 +1,58 @@
+description: Grand Theft Auto inkl. Mission Pack 1 - GTA London 1969 & Mission Pack 2 - GTA London 1961
+game_slug: grand-theft-auto
+gogslug: ''
+humblestoreid: ''
+installer_slug: grand-theft-auto-ready2play
+name: Grand Theft Auto
+slug: grand-theft-auto-ready2play
+steamid: 12170
+version: Ready2Play
+year: 1997
+notes: "### Setze in Lutris wine-ge-8-26-x86_64 bevor du dieses Script ausführst ###\r
+  \n- Mission Pack 1 - GTA London 1969 & Mission Pack 2 - GTA London 1961 sind integriert\r\
+  \n- Drücke Alt + Enter um in Fullscreen / Windowed Mode zu spielen\r\n- Intro Video OK,\
+  \ Widescreen OK, Music / Radio OK\r\n- Multilingual: Sie können Ihre bevorzugte Sprache wählen\
+  \ zwischen Englisch, Französisch, Deutsch & Italienisch"
+runner: wine
+script:
+  files:
+  - ini: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto/ddraw.zip
+  - gtasetup: https://github.com/Zaratras-85/Lutris-Files/releases/download/v20251118Hf/GTA.R2P.v20251118Hf.zip
+  game:
+    exe: drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/GTA_Intro.exe
+    launch_configs:
+    - exe: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/GTA_London_Intro.exe
+      name: Mission Pack 1 - GTA London 1969
+    - exe: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/GTA_London_1961_Intro.exe
+      name: Mission Pack 2 - GTA London 1961
+    - exe: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/Settings.exe
+      name: Einstellungen - Sprache & Steuerung
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      arch: win64
+      name: create_prefix
+  - extract:
+      dst: $CACHE
+      file: gtasetup
+  - merge:
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto
+      src: $CACHE/launcher/_Files
+  - merge:
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/gtadata
+      src: $CACHE/Game/gtadata
+  - task:
+      app: mfc42
+      name: winetricks
+      prefix: $GAMEDIR
+  - task:
+      description: Wählen Sie Ihre bevorzugte Sprache
+      executable: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/Settings.exe
+      name: wineexec
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto"
+      src: ini
+  wine:
+    overrides:
+      ddraw: n,b
+      winmm: n,b
