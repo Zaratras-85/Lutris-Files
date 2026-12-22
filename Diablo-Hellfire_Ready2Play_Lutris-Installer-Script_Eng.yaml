@@ -1,0 +1,37 @@
+description: Play "Diablo - Hellfire" Ready2Play edition on Linux!
+game_slug: diablo-hellfire
+gogslug: ''
+humblestoreid: ''
+installer_slug: diablo-hellfire
+name: 'Diablo: Hellfire'
+slug: diablo-hellfire
+steamid: null
+version: Ready2Play
+year: 1997
+notes: "- Diablo (Patch v1.09)\r\n- Diablo - Hellfire (Patch v1.01)\
+  \ \r\n- DevilutionX Engine (v1.4.1)\r\n- Multilingual\r
+  \nAfter installation, set the starter in the Lutris options to GE-Proton (Latest)\
+  \ for better performance.\r\nIn the game options, you can switch between Diablo Classic\
+  \ & Hellfire (expansion), as well as the language.\r
+  \nAudio stutters a bit, otherwise it's playable.\r
+  \nTested with Kubuntu 26.04 LTS & GE-Proton 11-19."
+runner: wine
+script:
+  files:
+  - Game: https://github.com/Zaratras-85/Lutris-Files/releases/download/v1.0.0/Diablo-Hellfire.zip
+  game:
+    arch: win64
+    exe: drive_c/Program Files (x86)/Battlenet/Diablo - Hellfire/Diablo_Hellfire.bat
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      arch: win64
+      description: Creating Wine prefix ...
+      name: create_prefix
+      prefix: $GAMEDIR
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files (x86)/Battlenet/Diablo - Hellfire"
+      file: Game
+  wine:
+    overrides:
+      ddraw: n,b
