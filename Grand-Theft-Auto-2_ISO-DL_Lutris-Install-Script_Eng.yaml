@@ -1,0 +1,35 @@
+description: Install GTA2 with directplay support for Multiplayer
+game_slug: grand-theft-auto-2
+gogslug: ''
+humblestoreid: ''
+installer_slug: grand-theft-auto-2-cd
+name: Grand Theft Auto II
+slug: grand-theft-auto-2-cd
+steamid: 12180
+version: Ready2Play English
+year: 1999
+notes: "### Set 'GE Proton (Latest)' before running this script ###\r
+  \nScript download & installs the gema automaticaly"
+runner: wine
+script:
+  files:
+  - GameFile: https://archive.org/download/gta2_rockstar-classics/GTA2INSTALLER.exe
+  game:
+    arch: win32
+    exe: drive_c/Program Files/Rockstar Games/GTA2/gta2.exe
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      arch: win32
+      name: create_prefix
+  - task:
+      app: directplay
+      description: Installing directplay for multiplayer support
+      name: winetricks
+      prefix: $GAMEDIR
+      silent: true
+  - task:
+      arch: win32
+      executable: GameFile
+      name: wineexec
+      prefix: $GAMEDIR
