@@ -12,8 +12,7 @@ notes: "Funktioniert nur für die deutsche Version des Spiels, weil die Verzeich
   \ zur Englischen version unterschiedlich sind.\r\nWähle nach der Installation 'GE-Proton (Latest)'\
   \ als Starter. \r\nFür den WidescreenFix muss das Spiel nach der Installation einmal gestartet und\
   \ beendet werden. Danach downloade den WidescreenFix und Extrahiere dies ins Installationsverzeichnis:\r
-  \nhttps://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip\r
-  \nGetestet mit Kubuntu 26.04 LTS & GE-Proton 11-19."
+  \nhttps://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip"
 runner: wine
 script:
   files:
