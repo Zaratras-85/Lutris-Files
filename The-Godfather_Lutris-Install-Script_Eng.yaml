@@ -22,7 +22,8 @@ script:
     prefix: $GAMEDIR
   installer:
   - insert-disc:
-      description: Please mount your 'The Godfather - The Game' disc and browse to the directory
+      description: Please mount your 'The Godfather - The Game' disc and browse to the
+        directory
       requires: godfather.exe
   - task:
       arch: win32
