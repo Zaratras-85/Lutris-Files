@@ -6,7 +6,7 @@ installer_slug: grand-theft-auto-2-cd
 name: Grand Theft Auto II
 slug: grand-theft-auto-2-cd
 steamid: 12180
-version: Ready2Play English
+version: Ready2Play, English
 year: 1999
 notes: "### Set 'wine-ge-8-26-x86_64' before running this script ###\r
   \nScript download & installs the gema automaticaly"
