@@ -9,7 +9,7 @@ steamid: 24830
 version: DVD-ROM, English
 year: 2009
 notes: "Only works for the english version of the game because the directory\
-  \ names are different in the german version..\r\nAfter installation, set the\
+  \ names are different in the german version.\r\nAfter installation, set the\
   \ starter in the Lutris options to GE-Proton (Latest) for better performance."
 runner: wine
 script:
