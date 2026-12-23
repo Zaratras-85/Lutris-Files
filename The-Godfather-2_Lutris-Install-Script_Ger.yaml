@@ -1,4 +1,4 @@
-description: Nur deutsche version! Inkl. NoCD Fix
+description: Nur deutsche version! Inkl. Widescreen & NoCD Fix
 game_slug: the-godfather-ii
 gogslug: ''
 humblestoreid: ''
@@ -9,14 +9,13 @@ steamid: 24830
 version: DVD-ROM, Deutsch
 year: 2009
 notes: "Funktioniert nur für die deutsche Version des Spiels, weil die Verzeichnisnamen\
-  \ zur Englischen version unterschiedlich sind.\r\nWähle nach der Installation 'GE-Proton (Latest)'\
-  \ als Starter. \r\nFür den WidescreenFix muss das Spiel nach der Installation einmal gestartet und\
-  \ beendet werden. Danach downloade den WidescreenFix und Extrahiere dies ins Installationsverzeichnis:\r
-  \nhttps://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip"
+  \ zur englischen version unterschiedlich sind.\r\nWähle nach der Installation 'GE-Proton (Latest)'\
+  \ als Starter."
 runner: wine
 script:
   files:
   - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/godfather2.zip
+  - Widescreen : https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip
   game:
     arch: win64
     exe: "drive_c/Program Files (x86)/EA Games/Der Pate II/godfather2.exe"
@@ -28,20 +27,21 @@ script:
   - task:
       arch: win64
       description: Erstelle Wine prefix ...
-      install_gecko: false
-      install_mono: false
       name: create_prefix
       prefix: $GAMEDIR
   - task:
       arch: win64
-      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standard-Installation. Installiere NICHT den
-        'EA Download Manager'. Starte NICHT das Spiel bevor der Installer fertig ist.
+      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standard-Installation.
+        Installiere NICHT den 'EA Download Manager'. Starte NICHT das Spiel bevor der Installer fertig ist.
       executable: $DISC/AutoRun.exe
       name: wineexec
       prefix: $GAMEDIR
   - extract:
       dst: "$GAMEDIR/drive_c/Program Files (x86)/EA Games/Der Pate II"
       src: NoCD
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files (x86)/EA Games/Der Pate II"
+      src: Widescreen
   wine:
     overrides:
       dinput8: n,b
