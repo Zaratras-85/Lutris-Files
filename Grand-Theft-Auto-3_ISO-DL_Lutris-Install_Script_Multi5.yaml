@@ -1,0 +1,104 @@
+description: Inkl. Widescreen Fix, Silent Patch, GInput & NoCD Fix
+game_slug: grand-theft-auto-iii
+gogslug: ''
+humblestoreid: grand-theft-auto-iii
+installer_slug: grand-theft-auto-iii-cd-mods
+name: Grand Theft Auto III
+slug: grand-theft-auto-iii-cd-mods
+steamid: 12100
+version: CD Download + Mods
+year: 2001
+notes: "### Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
+  \n- SilentPatch\r\n- Widescreen Fix\r\n- GInput\r\n- Patch v1.1\
+  \ aktualisiert\r\n- Multilingual: En,Fr,De,Es,It"
+runner: wine
+script:
+  files:
+  - Disc1: https://archive.org/download/redump_pc_G-3/Grand%20Theft%20Auto%20III%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29%20%28Install%29.7z
+  - Disc2: https://archive.org/download/redump_pc_G-3/Grand%20Theft%20Auto%20III%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29%20%28Play%29.7z
+  - Tools: https://github.com/legluondunet/mlls-tools/raw/refs/heads/master/cdrtools/bchunk.7z
+  - SilentPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/SilentPatch.zip
+  - Widescreen: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/WidescreenFix.zip
+  - GInput: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/GInput.zip
+  - GamePatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/Patch_v1.1.zip
+  game:
+    exe: drive_c/Program Files (x86)/Rockstar Games/GTAIII/gta3.exe
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      arch: win64
+      description: Erstelle Wine prefix...
+      name: create_prefix
+      prefix: $GAMEDIR
+  - extract:
+      description: Entpacke bchunk...
+      dst: $CACHE/tools
+      src: Tools
+  - extract:
+      description: Entpacke Disc 1 (Install Disc)...
+      dst: $CACHE/disc1_raw
+      src: Disc1
+  - extract:
+      description: Entpacke Disc 2 (Play Disc)...
+      dst: $CACHE/disc2_raw
+      src: Disc2
+  - execute:
+      command: |
+        mkdir -p "$CACHE/disc1" "$CACHE/disc2"
+        chmod +x "$CACHE/tools/bchunk"
+        cd "$CACHE/disc1_raw"
+        "$CACHE/tools/bchunk" *.bin *.cue "$CACHE/disc1/disc1"
+        cd "$CACHE/disc2_raw"
+        "$CACHE/tools/bchunk" *.bin *.cue "$CACHE/disc2/disc2"
+      description: Konvertiere BIN/CUE zu ISO mit bchunk...
+  - extract:
+      description: Extrahiere Dateien von Disc 1...
+      dst: $CACHE/disc1_files
+      file: $CACHE/disc1/disc101.iso
+      format: iso
+  - extract:
+      description: Extrahiere Dateien von Disc 2...
+      dst: $CACHE/disc2_files
+      file: $CACHE/disc2/disc201.iso
+      format: iso
+  - task:
+      app: winxp
+      description: Setze winver auf Windows XP
+      name: winetricks
+      prefix: $GAMEDIR
+  - task:
+      description: Installiere Grand Theft Auto III...
+      executable: $CACHE/disc1_files/Setup.exe
+      name: wineexec
+      working_dir: $CACHE/disc1_files
+  - task:
+      name: winekill
+      prefix: $GAMEDIR
+  - merge:
+      description: Kopiere Audio-Dateien von Disc 2...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTAIII/audio
+      src: $CACHE/disc2_files/Audio
+  - extract:
+      description: Installiere Patch v1.1...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTAIII
+      src: GamePatch
+  - extract:
+      description: Installiere SilentPatch...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTAIII
+      src: SilentPatch
+  - extract:
+      description: Installiere Widescreen Fix...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTAIII
+      src: Widescreen
+  - extract:
+      description: Installiere GInput...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTAIII
+      src: GInput
+  - task:
+      app: win10
+      description: Setze winver auf Windows 10
+      name: winetricks
+      prefix: $GAMEDIR
+  wine:
+    overrides:
+      d3d8: n,b
