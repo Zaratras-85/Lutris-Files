@@ -10,8 +10,11 @@
   Das ist von Game zu Game immer anders.
 - Alle Scripte sind am Ende mit _Ger.yaml (Deutsch) oder _Eng.yaml (Englisch) betittelt.
   Dies ladet das Game in der betreffenden Sprache (außer Multilingual Games).
- 
- 
+dghad
+drghadgr
+d<frghda
+drfgh
+dfrgdrafg 
 - Ready2Play scripts download the game and configure everything. You don't need to do anything else.
 - ISO-DL scripts download the ISO and install everything. After installation, the ISOs deleted. You
   don't need to do anything else.
