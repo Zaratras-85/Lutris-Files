@@ -35,8 +35,8 @@ script:
       prefix: $GAMEDIR
   - task:
       arch: win64
-      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standard-Installation. Installiere NICHT den 'EA Download Manager'. Starte NICHT
-        das Spiel bevor der Installer fertig ist.
+      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standard-Installation. Installiere NICHT den
+        'EA Download Manager'. Starte NICHT das Spiel bevor der Installer fertig ist.
       executable: $DISC/AutoRun.exe
       name: wineexec
       prefix: $GAMEDIR
