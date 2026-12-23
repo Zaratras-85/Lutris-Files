@@ -1,0 +1,48 @@
+description: Nur deutsche version! Inkl. NoCD Fix
+game_slug: the-godfather-ii
+gogslug: ''
+humblestoreid: ''
+installer_slug: the-godfather-ii-dvd-rom-german
+name: Der Pate II
+slug: the-godfather-ii-dvd-rom-german
+steamid: 24830
+version: DVD-ROM, Deutsch
+year: 2009
+notes: "Funktioniert nur für die deutsche Version des Spiels, weil die Verzeichnisnamen\
+  \ zur Englischen version unterschiedlich sind.\r\nWähle nach der Installation 'GE-Proton (Latest)'\
+  \ als Starter. \r\nFür den WidescreenFix muss das Spiel nach der Installation einmal gestartet und\
+  \ beendet werden. Danach downloade den WidescreenFix und Extrahiere dies ins Installationsverzeichnis:\r
+  \nhttps://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip\r
+  \nGetestet mit Kubuntu 26.04 LTS & GE-Proton 11-19."
+runner: wine
+script:
+  files:
+  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/godfather2.zip
+  game:
+    arch: win64
+    exe: "drive_c/Program Files (x86)/EA Games/Der Pate II/godfather2.exe"
+    prefix: $GAMEDIR
+  installer:
+  - insert-disc:
+      description: Bitte mounte deine 'Der Pate II' Disc und wechsle zum Verzeichnis
+      requires: easetup.exe
+  - task:
+      arch: win64
+      description: Erstelle Wine prefix ...
+      install_gecko: false
+      install_mono: false
+      name: create_prefix
+      prefix: $GAMEDIR
+  - task:
+      arch: win64
+      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standard-Installation. Installiere NICHT den 'EA Download Manager'. Starte NICHT
+        das Spiel bevor der Installer fertig ist.
+      executable: $DISC/AutoRun.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files (x86)/EA Games/Der Pate II"
+      src: NoCD
+  wine:
+    overrides:
+      dinput8: n,b
