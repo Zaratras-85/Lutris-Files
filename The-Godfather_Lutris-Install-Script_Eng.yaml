@@ -33,7 +33,8 @@ script:
       prefix: $GAMEDIR
   - task:
       arch: win32
-      description: Enter your CD-Key when prompted and choose default options, do NOT launch the game when the installer is finished.
+      description: Enter your CD-Key when prompted and choose default options, do NOT launch the game when
+        the installer is finished.
       executable: $DISC/AutoRun.exe
       name: wineexec
       prefix: $GAMEDIR
