@@ -8,7 +8,8 @@ slug: command-conquer-generals-zero-hour
 steamid: null
 version: Ready2Play
 year: 2026
-notes: "### Install Command and Conquer Generals & Zero Hour first before running the script.###\r\nSteam, EA App or DVD edition doesn't matter at all!\r\nScript download & installs ZeroHour Unbound automaticaly.\r
+notes: "### Install Command and Conquer Generals & Zero Hour first before running the script.###\r\nSteam,\
+  \ EA App or DVD edition doesn't matter at all!\r\nScript download & installs ZeroHour Unbound automaticaly.\r
   \nCustom cover download:\r\nhttps://github.com/Zaratras-85/Lutris-Files/blob/main/ZeroHour-Unbound_Cover.jpg"
 runner: linux
 script:
