@@ -8,7 +8,7 @@ slug: grand-theft-auto-2-cd
 steamid: 12180
 version: CD Download Deutsch
 year: 1999
-notes: "## Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
+notes: "### Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
   \nScript downloadet & installiert automatisch"
 runner: wine
 script:
