@@ -1,0 +1,61 @@
+description: Nur deutsche version! Inkl. Widescreen Fix, Silent Patch & NoCD Fix
+game_slug: the-godfather
+gogslug: ''
+humblestoreid: ''
+installer_slug: the-godfather-dvd-rom-german
+name: Der Pate
+slug: the-godfather-dvd-rom-german
+steamid: 24820
+version: DVD-ROM, Deutsch
+year: 2006
+notes: "Funktioniert nur für die deutsche Version des Spiels, weil die Verzeichnisnamen\
+  \ zur Englischen version unterschiedlich sind.\r\nKeine zusätzlichen Schritte nötig."
+runner: wine
+script:
+  files:
+  - nocd: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather/godfather.exe
+  - widescreen: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather/WidescreenFix.zip
+  - silentpatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather/SilentPatch.zip
+  game:
+    arch: win32
+    exe: "drive_c/Program Files/Electronic Arts/Der Pate\xAE Das Spiel/godfather.exe"
+    prefix: $GAMEDIR
+  installer:
+  - insert-disc:
+      description: Bitte mounte deine 'Der Pate - Das Spiel' Disc und wechsle zum
+        Verzeichnis
+      requires: godfather.exe
+  - task:
+      arch: win32
+      description: Erstelle Wine prefix ...
+      install_gecko: false
+      install_mono: false
+      name: create_prefix
+      prefix: $GAMEDIR
+  - task:
+      arch: win32
+      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standardoptionen. Starte NICHT
+        das Spiel bevor der Installer fertig ist.
+      executable: $DISC/AutoRun.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - merge:
+      dst: "$GAMEDIR/drive_c/Program Files/Electronic Arts/Der Pate\xAE Das Spiel"
+      src: nocd
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files/Electronic Arts/Der Pate\xAE Das Spiel"
+      src: widescreen
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files/Electronic Arts/Der Pate\xAE Das Spiel"
+      src: silentpatch
+  - rename:
+      dst: "$GAMEDIR/drive_c/Program Files/Electronic Arts/Der Pate\xAE Das Spiel/d3d9.dll"
+      src: "$GAMEDIR/drive_c/Program Files/Electronic Arts/Der Pate\xAE Das Spiel/dinput8.dll"
+  - write_config:
+      data:
+        SilentPatch:
+          FPSLimit: 60
+      file: "$GAMEDIR/drive_c/Program Files/Electronic Arts/Der Pate\xAE Das Spiel/scripts/SilentPatchGF.ini"
+  wine:
+    overrides:
+      d3d9: n,b
