@@ -8,7 +8,7 @@ slug: grand-theft-auto-2-cd
 steamid: 12180
 version: Ready2Play English
 year: 1999
-notes: "### Set 'GE Proton (Latest)' before running this script ###\r
+notes: "### Set 'wine-ge-8-26-x86_64' before running this script ###\r
   \nScript download & installs the gema automaticaly"
 runner: wine
 script:
