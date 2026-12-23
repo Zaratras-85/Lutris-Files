@@ -22,7 +22,8 @@ script:
     prefix: $GAMEDIR
   installer:
   - insert-disc:
-      description: Bitte mounte deine 'Der Pate - Das Spiel' Disc und wechsle zum Verzeichnis
+      description: Bitte mounte deine 'Der Pate - Das Spiel' Disc und wechsle zum
+        Verzeichnis
       requires: godfather.exe
   - task:
       arch: win32
@@ -33,7 +34,8 @@ script:
       prefix: $GAMEDIR
   - task:
       arch: win32
-      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standardoptionen. Starte NICHT das Spiel bevor der Installer fertig ist.
+      description: Gebe dein CD-Key ein wenn die Abfrage erscheint und wähle die Standardoptionen.
+        Starte NICHT das Spiel bevor der Installer fertig ist.
       executable: $DISC/AutoRun.exe
       name: wineexec
       prefix: $GAMEDIR
