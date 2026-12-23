@@ -1,12 +1,12 @@
-description: Nur deutsche version! Inkl. Widescreen Fix, Silent Patch & NoCD Fix
+description: Only English version! Incl. Widescreen Fix, Silent Patch & NoCD Fix
 game_slug: the-godfather
 gogslug: ''
 humblestoreid: ''
-installer_slug: the-godfather-dvd-rom-german
-name: Der Pate
-slug: the-godfather-dvd-rom-german
+installer_slug: the-godfather-dvd-rom
+name: The Godfaher
+slug: the-godfather-dvd-rom
 steamid: 24820
-version: DVD-ROM, Deutsch
+version: DVD-ROM, English
 year: 2006
 notes: "Only works for the English version of the game because the directory names\
   \ are different in the German version.\r\nNo extra steps needed."
@@ -22,8 +22,7 @@ script:
     prefix: $GAMEDIR
   installer:
   - insert-disc:
-      description: Please mount your 'The Godfather The Game' disc and browse to the
-      directory
+      description: Please mount your 'The Godfather - The Game' disc and browse to the directory
       requires: godfather.exe
   - task:
       arch: win32
@@ -34,8 +33,7 @@ script:
       prefix: $GAMEDIR
   - task:
       arch: win32
-      description: Enter your CD-Key when prompted and choose default options, do NOT
-      launch the game when the installer is finished.
+      description: Enter your CD-Key when prompted and choose default options, do NOT launch the game when the installer is finished.
       executable: $DISC/AutoRun.exe
       name: wineexec
       prefix: $GAMEDIR
