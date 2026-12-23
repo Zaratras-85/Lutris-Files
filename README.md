@@ -15,7 +15,7 @@ Deutsch
   Dies ladet das Game in der betreffenden Sprache (außer Multilingual Games).
 
 
-Englisch
+English
 
 - Ready2Play scripts download the game and configure everything. You don't need to do anything else.
 - ISO-DL scripts download the ISO and install everything. After installation, the ISOs deleted. You
