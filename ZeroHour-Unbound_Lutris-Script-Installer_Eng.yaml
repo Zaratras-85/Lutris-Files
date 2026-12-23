@@ -1,15 +1,15 @@
-description: Install ZeroHour Unbound for Lutris
-game_slug: zerohour-unbound
+description: Play ZeroHour Unbound on Lutris!
+game_slug: command-conquer-generals-zero-hour
 gogslug: ''
 humblestoreid: ''
-installer_slug: zerohour-unbound
+installer_slug: command-conquer-generals-zero-hour
 name: ZeroHour Unbound
-slug: zerohour-unbound
+slug: command-conquer-generals-zero-hour
 steamid: null
 version: Ready2Play
 year: 2026
-notes: "### Install your original copy of Command and Conquer Generals & Zero Hour first before running the script.###\r\n Steam, EA App or DVD doesn't matter at all!\r
-  \nScript download & installs ZeroHour Unboound automaticaly."
+notes: "### Install your original copy of Command and Conquer Generals & Zero Hour first before running the script.###\r\nSteam, EA App or DVD edition doesn't matter at all!\r\nScript download & installs ZeroHour Unbound automaticaly.\r
+  \nCustom cover download:\r\nhttps://github.com/Zaratras-85/Lutris-Files/blob/main/ZeroHour-Unbound_Cover.jpg"
 runner: linux
 script:
   files:
