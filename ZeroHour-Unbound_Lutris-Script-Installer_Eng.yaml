@@ -8,7 +8,7 @@ slug: zerohour-unbound
 steamid: null
 version: Ready2Play
 year: 2026
-notes: "### Install Command and Conquer Generals & Zero Hour before running the script.###\r\n Steam, EA App or DVD doesn't matter at all!\r
+notes: "### Install your original copy of Command and Conquer Generals & Zero Hour before running the script.###\r\n Steam, EA App or DVD doesn't matter at all!\r
   \nScript download & installs ZeroHour Unboound automaticaly."
 runner: linux
 script:
