@@ -1,0 +1,48 @@
+description: Only english version! Incl. Widescreen & NoCD Fix
+game_slug: the-godfather-ii
+gogslug: ''
+humblestoreid: ''
+installer_slug: the-godfather-ii-dvd-rom
+name: The Godfather II
+slug: the-godfather-ii-dvd-rom
+steamid: 24830
+version: DVD-ROM, English
+year: 2009
+notes: "Only works for the english version of the game because the directory\
+  \ names are different in the german version..\r\nAfter installation, set the\
+  \ starter in the Lutris options to GE-Proton (Latest) for better performance."
+runner: wine
+script:
+  files:
+  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/godfather2.zip
+  - Widescreen : https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip
+  game:
+    arch: win64
+    exe: "drive_c/Program Files (x86)/EA Games/The Godfather II/godfather2.exe"
+    prefix: $GAMEDIR
+  installer:
+  - insert-disc:
+      description: Please mount your 'The Godfather II' disc and browse to the directory
+      requires: easetup.exe
+  - task:
+      arch: win64
+      description: Creating Wine prefix ...
+      name: create_prefix
+      prefix: $GAMEDIR
+  - task:
+      arch: win64
+      description: Enter your CD key when prompted and set the default installation. Do NOT
+        install the 'EA Download Manager'. DO NOT start the game before the installer
+        is finished.
+      executable: $DISC/AutoRun.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files (x86)/EA Games/The Godfather II"
+      src: NoCD
+  - extract:
+      dst: "$GAMEDIR/drive_c/Program Files (x86)/EA Games/The Godfather II"
+      src: Widescreen
+  wine:
+    overrides:
+      dinput8: n,b
