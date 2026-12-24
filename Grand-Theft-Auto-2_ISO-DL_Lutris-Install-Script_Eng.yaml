@@ -13,7 +13,7 @@ notes: "### Set 'wine-ge-8-26-x86_64' before running this script ###\r
 runner: wine
 script:
   files:
-  - GameFile: https://archive.org/download/gta2_rockstar-classics/GTA2INSTALLER.exe
+  - Data: https://archive.org/download/gta2_rockstar-classics/GTA2INSTALLER.exe
   game:
     arch: win32
     exe: drive_c/Program Files/Rockstar Games/GTA2/gta2.exe
@@ -30,6 +30,6 @@ script:
       silent: true
   - task:
       arch: win32
-      executable: GameFile
+      executable: Data
       name: wineexec
       prefix: $GAMEDIR
