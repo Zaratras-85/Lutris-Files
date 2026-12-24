@@ -1,0 +1,82 @@
+description: Inkl. Widescreen Fix, Silent Patch, GInput & NoCD Fix
+game_slug: grand-theft-auto-vice-city
+gogslug: ''
+humblestoreid: grand-theft-auto-vice-city
+installer_slug: grand-theft-auto-vice-city-cd-mods
+name: 'Grand Theft Auto: Vice City'
+slug: grand-theft-auto-vice-city-cd-mods
+steamid: 12110
+version: Ready2Play
+year: 2002
+
+
+notes: "### Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
+  \n- SilentPatch Fix\r\n- DDRaw Fix\r\n- Widescreen Fix\r\n- NoCD Fix\r\n- GInput\r\n- Multilingual: En,Fr,De,Es,It\r\
+  \n\r\nDas Spiel muss im Fenstermodus laufen, weil es zu Beginn standardmäßig auf 640x480.\
+  \ Je nach System startet es entweder nicht oder friert ein.\r\n\r\nSchalte nicht den\
+  \ \"Frame limiter\" in den Grafik-Option aus. Wenn deaktiviert, kann das Spiel einfrieren,\
+  \ die FPS grenzenlos sein und verschiedene Trigger stören, wie z. B. den Bildschirm verdunkeln\
+  \ und das Spiel zum Absturz führen."
+runner: wine
+script:
+  files:
+  - GameFile: https://github.com/Zaratras-85/Lutris-Files/releases/download/v1.0.1/GTA-VC.zip
+  - SilentPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/SilentPatch.zip
+  - SilentPatchDDraw: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/SilentPatchDDraw.zip
+  - GInput: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/GInput.zip
+  - WidescreenFix: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/WidescreenFix.zip
+  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/gta-vc.exe
+  game:
+    arch: win64
+    exe: drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City/gta-vc.exe
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      arch: win64
+      description: Erstelle Wine prefix...
+      name: create_prefix
+      prefix: $GAMEDIR
+  - extract:
+      description: Entpacke Spieldateien...
+      dst: $CACHE/game_files
+      src: GameFile
+  - task:
+      description: Installiere Grand Theft Auto Vice City...
+      executable: $CACHE/game_files/setup.exe
+      name: wineexec
+      prefix: $GAMEDIR
+      working_dir: $CACHE/game_files
+  - task:
+      name: winekill
+      prefix: $GAMEDIR
+  - execute:
+      command: |
+        set -e
+        mkdir -p "$GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City"
+        chmod -R u+rwX "$GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City"
+      description: Setze Schreibrechte für das Spielverzeichnis...
+  - extract:
+      description: Installiere SilentPatch...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City
+      src: SilentPatch
+  - extract:
+      description: Installiere SilentPatchDDRaw...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City
+      src: SilentPatchDDraw
+  - extract:
+      description: Installiere GInput...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City
+      src: GInput
+  - extract:
+      description: Installiere Widescreen Fix...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City
+      src: WidescreenFix
+  - merge:
+      description: Installiere NoCD Fix...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto Vice City
+      src: NoCD
+  wine:
+    WineDesktop: 640x480
+    overrides:
+      d3d8.dll: n,b
+      ddraw.dll: n,b
