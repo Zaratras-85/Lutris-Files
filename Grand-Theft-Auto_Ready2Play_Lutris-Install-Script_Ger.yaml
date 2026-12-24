@@ -16,8 +16,8 @@ notes: "### Setze in Lutris wine-ge-8-26-x86_64 bevor du dieses Script ausführs
 runner: wine
 script:
   files:
-  - ini: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto/ddraw.zip
-  - gtasetup: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v20251118Hf/GTA.R2P.v20251118Hf.zip
+  - INI: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto/ddraw.zip
+  - GTA_Setup: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v20251118Hf/GTA.R2P.v20251118Hf.zip
   game:
     exe: drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/GTA_Intro.exe
     launch_configs:
@@ -34,7 +34,7 @@ script:
       name: create_prefix
   - extract:
       dst: $CACHE
-      file: gtasetup
+      file: GTA_Setup
   - merge:
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto
       src: $CACHE/launcher/_Files
@@ -51,7 +51,7 @@ script:
       name: wineexec
   - extract:
       dst: "$GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto"
-      src: ini
+      src: INI
   wine:
     overrides:
       ddraw: n,b
