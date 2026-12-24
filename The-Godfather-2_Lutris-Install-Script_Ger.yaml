@@ -14,8 +14,8 @@ notes: "Funktioniert nur für die deutsche Version des Spiels, weil die Verzeich
 runner: wine
 script:
   files:
-  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/godfather2.zip
-  - Widescreen : https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip
+  - NoCD: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/The-Godfather-2/godfather2.zip
+  - Widescreen : https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip
   game:
     arch: win64
     exe: "drive_c/Program Files (x86)/EA Games/Der Pate II/godfather2.exe"
