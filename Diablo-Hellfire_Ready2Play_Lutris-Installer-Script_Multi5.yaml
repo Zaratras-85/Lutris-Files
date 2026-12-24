@@ -2,9 +2,9 @@ description: Play 'Diablo - Hellfire' on Linux native!
 game_slug: diablo
 gogslug: diablo
 humblestoreid: ''
-installer_slug: diablo-battlenet
+installer_slug: diablo
 name: 'Diablo'
-slug: diablo-battlenet
+slug: diablo
 steamid: null
 version: Ready2Play
 year: 1996
