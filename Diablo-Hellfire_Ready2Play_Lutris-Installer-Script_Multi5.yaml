@@ -8,7 +8,7 @@ slug: diablo
 steamid: null
 version: Ready2Play
 year: 1996
-notes: "- Nutzt DevilutionX Latest Open Source Engine\r\n- Multilingual"
+notes: "- Nutzt Latest DevilutionX Open Source Engine\r\n- Multilingual"
 runner: linux
 script:
   files:
