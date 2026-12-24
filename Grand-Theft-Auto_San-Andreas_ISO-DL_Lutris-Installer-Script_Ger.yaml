@@ -1,0 +1,106 @@
+description: Inkl. Widescreen Fix, SilentPatch & NoCD Fix
+game_slug: grand-theft-auto-san-andreas
+gogslug: ''
+humblestoreid: ''
+installer_slug: grand-theft-auto-san-andreas-10
+name: 'Grand Theft Auto: San Andreas'
+slug: grand-theft-auto-san-andreas
+steamid: 12120
+version: DVD-ROM Download, Multi5
+year: 2005
+notes: "Setze wine-ge-8-26-x86_64 bevor du das Script ausführst. ###\r
+  \n- Widescreen Fix\r\n- NoCD Fix\r\n- Multilingual: En,Fr,De,It,Es\r\n\r\nTipp:\r\nNach der Installation\
+  \ startest du das Spiel zuerst mit 'wine-ge-8-26-x86_64', wartest bis das Bild komplett schwarz\
+  \ wird, was 5 Sekunden dauert und drückst eine Taste. Spiel wieder beenden und auf 'GE-Proton (Latest)'\
+  \ umstellen. Spiel starten (startet nicht), nach 30 Sekunden Spiel beenden. Wieder auf 'wine-ge-8-26-x86_64'\
+  \ umstellen, Spiel starten (Wine erstellt prefix) & wieder beenden. Wieder zurück zu 'GE-Proton (Latest)', fertig."
+runner: wine
+script:
+  files:
+  - Disc: https://archive.org/download/redump_pc_G-3/Grand%20Theft%20Auto%20-%20San%20Andreas%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.7z
+  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/gta_sa.exe
+  - ASI_Loader: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/VorbisFile-Win32.zip
+  - ModLoader: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/ModLoader.zip
+  - SilentPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/SilentPatch.zip
+  - WidescreenFix: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/WidescreenFix.zip
+  - WidescreenFixHOR: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/wshps.asi
+  game:
+    arch: win64
+    exe: drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/gta_sa.exe
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      description: Erstelle Wine prefix...
+      name: create_prefix
+      prefix: $GAMEDIR
+  - extract:
+      dst: $CACHE/gta_iso_src
+      src: Disc
+  - execute:
+      command: |
+        set -e
+        SRC_DIR="$CACHE/gta_iso_src"
+        MNT_DIR="$CACHE/gta_iso_mount"
+        mkdir -p "$MNT_DIR"
+        ISO_FILE=$(find "$SRC_DIR" -iname '*.iso' -type f | head -n1)
+        test -n "$ISO_FILE"
+        if command -v udisksctl >/dev/null 2>&1; then
+          LOOP_DEV=$(udisksctl loop-setup -r -f "$ISO_FILE" | awk '/\/dev\/loop/{gsub(/[^a-z0-9\/]/,"",$NF); print $NF}' | tail -n1)
+          echo "$LOOP_DEV" > "$CACHE/gta_loop_dev"
+          MOUNT_POINT=$(udisksctl mount -o ro -b "$LOOP_DEV" | awk '{print $NF}')
+          echo "$MOUNT_POINT" > "$CACHE/gta_mount_point"
+          ln -sfn "$MOUNT_POINT" "$MNT_DIR/disc"
+        else
+          mkdir -p "$MNT_DIR/raw"
+          fuseiso "$ISO_FILE" "$MNT_DIR/raw" </dev/null >/dev/null 2>&1
+          ln -sfn "$MNT_DIR/raw" "$MNT_DIR/disc"
+        fi
+  - task:
+      arch: win64
+      description: Installiere GTA - San Andreas...
+      executable: $CACHE/gta_iso_mount/disc/setup.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - execute:
+      command: |
+        set -e
+        MNT_DIR="$CACHE/gta_iso_mount"
+        if [ -f "$CACHE/gta_mount_point" ]; then
+          udisksctl unmount -b "$(cat "$CACHE/gta_loop_dev")" || true
+          udisksctl loop-delete -b "$(cat "$CACHE/gta_loop_dev")" || true
+        else
+          fusermount -u "$MNT_DIR/raw" || true
+        fi
+        rm -rf "$MNT_DIR" "$CACHE/gta_loop_dev" "$CACHE/gta_mount_point" "$CACHE/gta_iso_src"
+  - move:
+      description: Patche gta_sa.exe...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/gta_sa.exe
+      src: NoCD
+  - extract:
+      description: Installiere Ultimate ASI Loader...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/
+      file: ASI_Loader
+  - extract:
+      description: Installiere Mod Loader...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/
+      file: ModLoader
+  - extract:
+      description: Installiere SilentPatch...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/SilentPatchSA/
+      file: SilentPatch
+  - extract:
+      description: Extracting Widescreen Fix...
+      dst: $CACHE/
+      file: WidescreenFix
+  - copy:
+      description: Installiere Widescreen Fix...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/WidescreenFix/
+      src: $CACHE/scripts/GTASA.WidescreenFix.asi
+  - copy:
+      description: Installiere Widescreen Fix...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/WidescreenFix/
+      src: $CACHE/scripts/GTASA.WidescreenFix.ini
+  - copy:
+      description: Installiere Widescreen Fix HOR+...
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/WidescreenFix/
+      src: WidescreenFixHOR
