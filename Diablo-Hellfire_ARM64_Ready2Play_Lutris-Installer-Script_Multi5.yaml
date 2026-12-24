@@ -2,7 +2,7 @@ description: Play 'Diablo - Hellfire' Linux native on Raspberry Pi!
 game_slug: diablo
 gogslug: diablo
 humblestoreid: ''
-installer_slug: diablo-battlenet
+installer_slug: diablo
 name: 'Diablo'
 slug: diablo-battlenet
 steamid: null
