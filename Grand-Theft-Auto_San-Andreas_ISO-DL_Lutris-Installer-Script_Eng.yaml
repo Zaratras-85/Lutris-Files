@@ -18,12 +18,12 @@ runner: wine
 script:
   files:
   - Disc: https://archive.org/download/redump_pc_G-3/Grand%20Theft%20Auto%20-%20San%20Andreas%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.7z
-  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/gta_sa.exe
-  - ASI_Loader: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/VorbisFile-Win32.zip
-  - ModLoader: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/ModLoader.zip
-  - SilentPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/SilentPatch.zip
-  - WidescreenFix: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/WidescreenFix.zip
-  - WidescreenFixHOR: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/wshps.asi
+  - NoCD: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/gta_sa.exe
+  - ASI_Loader: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/VorbisFile-Win32.zip
+  - ModLoader: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/ModLoader.zip
+  - SilentPatch: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/SilentPatch.zip
+  - WidescreenFix: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/WidescreenFix.zip
+  - WidescreenFixHOR: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_San-Andreas/wshps.asi
   game:
     arch: win64
     exe: drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/gta_sa.exe
