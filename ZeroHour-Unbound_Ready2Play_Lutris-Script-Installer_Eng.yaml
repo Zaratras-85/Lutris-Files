@@ -10,7 +10,7 @@ version: Ready2Play
 year: 2026
 notes: "### Installiere Command and Conquer: Generals & Zero Hour zuerst, bevor du das Script ausführst.###\r\nSteam,\
   \ EA App oder DVD Edition das ist völlig egal!\r\nScript downloadet & installiert ZeroHour Unbound automatisch.\r
-  \nCustom Cover Download:\r\nhttps://github.com/Zaratras-85/Lutris-Files/blob/main/ZeroHour-Unbound_Cover.jpg"
+  \nCustom Cover Download:\r\nhttps://github.com/Zaratras-85/Lutris-Installer-Script/blob/main/ZeroHour-Unbound_Cover.jpg"
 runner: linux
 script:
   files:
