@@ -14,8 +14,8 @@ notes: "Only works for the english version of the game because the directory\
 runner: wine
 script:
   files:
-  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/godfather2.zip
-  - Widescreen : https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip
+  - NoCD: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/The-Godfather-2/godfather2.zip
+  - Widescreen : https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/The-Godfather-2/WidescreenFix.zip
   game:
     arch: win64
     exe: "drive_c/Program Files (x86)/EA Games/The Godfather II/godfather2.exe"
