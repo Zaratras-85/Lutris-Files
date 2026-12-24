@@ -13,7 +13,7 @@ notes: "### Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
 runner: wine
 script:
   files:
-  - GameCD: https://archive.org/download/gta2_german/gta2_german.zip
+  - Disc: https://archive.org/download/gta2_german/gta2_german.zip
   - Tools: https://github.com/legluondunet/mlls-tools/raw/refs/heads/master/cdrtools/bchunk.7z
   - NoCD: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto-2/gta2.zip
   game:
@@ -34,7 +34,7 @@ script:
       silent: true
   - extract:
       dst: $CACHE/gta2_cd
-      src: GameCD
+      src: Disc
   - extract:
       dst: $CACHE/bchunk_tool
       src: Tools
