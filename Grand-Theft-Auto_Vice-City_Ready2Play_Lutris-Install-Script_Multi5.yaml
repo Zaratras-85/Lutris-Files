@@ -8,8 +8,6 @@ slug: grand-theft-auto-vice-city-cd-mods
 steamid: 12110
 version: Ready2Play
 year: 2002
-
-
 notes: "### Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
   \n- SilentPatch Fix\r\n- DDRaw Fix\r\n- Widescreen Fix\r\n- NoCD Fix\r\n- GInput\r\n- Multilingual: En,Fr,De,Es,It\r\
   \n\r\nDas Spiel muss im Fenstermodus laufen, weil es zu Beginn standardmäßig auf 640x480.\
