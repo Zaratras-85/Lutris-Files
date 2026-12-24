@@ -14,13 +14,13 @@ notes: "### Installiere Command and Conquer: Generals & Zero Hour zuerst, bevor 
 runner: linux
 script:
   files:
-    - GameArchive: https://downloads.zerohourunbound.com/linux/ZeroHourUnbound-0.1.0-4cd1fadd-linux-x86_64.tar.gz
+    - ZeroHour_Unbound: https://downloads.zerohourunbound.com/linux/ZeroHourUnbound-0.1.0-4cd1fadd-linux-x86_64.tar.gz
   game:
     exe: $GAMEDIR/ZeroHourUnbound
     working_dir: $GAMEDIR
   installer:
     - extract:
-        file: GameArchive
+        file: ZeroHour_Unbound
         dst: $GAMEDIR
     - execute:
         command: |
