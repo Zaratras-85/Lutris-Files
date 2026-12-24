@@ -11,8 +11,8 @@ Deutsch
   gelöscht. Downloads sind von archive.org & dauern bei großen Dateien dementsprechend lange.
 - Alle anderen Scripte fordern den Besitz einer Originallizenz, z. B. über Steam oder DVD + CD-Key.
   Das ist von Game zu Game immer anders.
-- Alle Scripte sind am Ende mit _Ger.yaml (Deutsch) oder _Eng.yaml (Englisch) betittelt.
-  Dies ladet das Game in der betreffenden Sprache (außer Multilingual Games).
+- Alle Scripte sind am Ende mit _Ger.yaml (Deutsch), _Eng.yaml (Englisch) oder _Multi5.yaml (Mehrsprachig)
+  betittelt.
 - Alle weiteren Informationen sind bereits in der YAML enthalten.
 
 
@@ -23,8 +23,8 @@ English
   from archive.org and take correspondingly long for large files.
 - All other scripts require ownership of an original license, e.g., via Steam or DVD + CD-Key. That varies
   from game to game.
-- All scripts are titled at the end with _Ger.yaml (German) or _Eng.yaml (English). This loads the game in
-  the relevant language (except multilingual games).
+- All scripts are titled at the end with _Ger.yaml (German), _Eng.yaml (English) or _Multi5.yaml
+  (Multilingual).
 - All further information is already included in the YAML.
 
 
