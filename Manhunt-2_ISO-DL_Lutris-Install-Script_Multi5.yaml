@@ -14,7 +14,7 @@ notes: "### Setze 'GE Proton (Latest)' bevor du das Script ausführst ###\r
 runner: wine
 script:
   files:
-  - GameISO: https://archive.org/download/manhunt-2-usa-pc-version/Manhunt%202%20USA%20PC%20version.zip
+  - Disc: https://archive.org/download/manhunt-2-usa-pc-version/Manhunt%202%20USA%20PC%20version.zip
   - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt2.zip
   - LanguagePack: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt-2_MultiText.exe
   - UncutPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt-2_UncutMod.exe
@@ -25,7 +25,7 @@ script:
   installer:
   - extract:
       dst: $CACHE/mh2_iso_src
-      src: GameISO
+      src: Disc
   - execute:
       command: |
         set -e
