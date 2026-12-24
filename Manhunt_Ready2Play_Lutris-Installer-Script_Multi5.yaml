@@ -1,0 +1,50 @@
+description: Play 'Manhunt' on Linux!
+game_slug: manhunt
+gogslug: ''
+humblestoreid: ''
+installer_slug: manhunt
+name: "Diablo"
+slug: manhunt
+steamid: 12130
+version: Ready2Play
+year: 2004
+notes: "### Setze wine-ge-8-26-x86_64 bevor du das Script ausführst. ###\r
+  \n- Widescreen Fix\r\n- Multilingual: En,Fr,De,It,Es\r
+  \nInstalliere Patch_2.1 in: drive_c/Program Files (x86)/Rockstar Games/Manhunt"
+runner: wine
+script:
+  files:
+    - GameFile: https://github.com/Zaratras-85/Lutris-Files/releases/download/v2.1/Manhunt.zip
+    - Patch_2.1: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt/Patch_2.1.exe
+    - Widescreen: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt/WidescreenFix.zip
+    - Frontend: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt/Frontend.zip
+  game:
+    exe: drive_c/Program Files (x86)/Rockstar Games/Manhunt/manhunt.exe
+    prefix: $GAMEDIR
+  installer:
+  - task:
+      arch: win64
+      description: Erstelle Wine prefix...
+      name: create_prefix
+      prefix: $GAMEDIR
+  - extract:
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt
+      src: GameFile
+  - move:
+      dst: "$GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt/Patch_2.1.exe"
+      src: Patch_2.1
+  - task:
+      arch: win64
+      description: Wende an Patch 2.1...
+      executable: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt/Patch_2.1.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - extract:
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt
+      src: Widescreen
+  - extract:
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt
+      src: Frontend
+  wine:
+    overrides:
+      dinput8: n,b

@@ -1,0 +1,83 @@
+description: Incl. Uncut Patch & NoCD Fix
+game_slug: manhunt-2
+gogslug: ''
+humblestoreid: ''
+installer_slug: manhunt-2
+name: Manhunt 2
+slug: manhunt-2
+steamid: null
+version: DVD-ROM Download, + Mods
+year: 2007
+notes: "### Setze 'GE Proton (Latest)' bevor du das Script ausführst ###\r
+  \n- Uncut Mod\r\n- NoCD Fix\r\n- Multlingual: En,Fr,De,It,Es\r
+  \nInstalliere Patches in: drive_c/Program Files (x86)/Rockstar Games/Manhunt 2"
+runner: wine
+script:
+  files:
+  - GameISO: https://archive.org/download/manhunt-2-usa-pc-version/Manhunt%202%20USA%20PC%20version.zip
+  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt2.zip
+  - LanguagePack: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt-2_MultiText.exe
+  - UncutPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt-2_UncutMod.exe
+  game:
+    arch: win64
+    exe: drive_c/Program Files (x86)/Rockstar Games/Manhunt 2/Manhunt2.exe
+    prefix: $GAMEDIR
+  installer:
+  - extract:
+      dst: $CACHE/mh2_iso_src
+      src: GameISO
+  - execute:
+      command: |
+        set -e
+        SRC_DIR="$CACHE/mh2_iso_src"
+        MNT_DIR="$CACHE/mh2_iso_mount"
+        mkdir -p "$MNT_DIR"
+        ISO_FILE=$(find "$SRC_DIR" -iname '*.iso' -type f | head -n1)
+        test -n "$ISO_FILE"
+        if command -v udisksctl >/dev/null 2>&1; then
+          LOOP_DEV=$(udisksctl loop-setup -r -f "$ISO_FILE" | awk '/\/dev\/loop/{gsub(/[^a-z0-9\/]/,"",$NF); print $NF}' | tail -n1)
+          echo "$LOOP_DEV" > "$CACHE/mh2_loop_dev"
+          MOUNT_POINT=$(udisksctl mount -o ro -b "$LOOP_DEV" | awk '{print $NF}')
+          echo "$MOUNT_POINT" > "$CACHE/mh2_mount_point"
+          ln -sfn "$MOUNT_POINT" "$MNT_DIR/disc"
+        else
+          mkdir -p "$MNT_DIR/raw"
+          fuseiso "$ISO_FILE" "$MNT_DIR/raw"
+          ln -sfn "$MNT_DIR/raw" "$MNT_DIR/disc"
+        fi
+  - task:
+      arch: win64
+      executable: $CACHE/mh2_iso_mount/disc/setup.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - execute:
+      command: |
+        set -e
+        MNT_DIR="$CACHE/mh2_iso_mount"
+        if [ -f "$CACHE/mh2_mount_point" ]; then
+          MP=$(cat "$CACHE/mh2_mount_point")
+          udisksctl unmount -b "$(cat "$CACHE/mh2_loop_dev")" || true
+          udisksctl loop-delete -b "$(cat "$CACHE/mh2_loop_dev")" || true
+        else
+          fusermount -u "$MNT_DIR" || true
+        fi
+        rm -rf "$MNT_DIR" "$CACHE/mh2_loop_dev" "$CACHE/mh2_mount_point"
+  - move:
+      dst: $GAMEDIR/drive_c/
+      src: UncutPatch
+  - task:
+      arch: win64
+      executable: $GAMEDIR/drive_c/Manhunt-2_UncutMod.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - move:
+      dst: $GAMEDIR/drive_c/
+      src: LanguagePack
+  - task:
+      arch: win64
+      executable: $GAMEDIR/drive_c/Manhunt-2_MultiText.exe
+      name: wineexec
+      prefix: $GAMEDIR
+  - extract:
+      dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt 2/
+      src: NoCD
