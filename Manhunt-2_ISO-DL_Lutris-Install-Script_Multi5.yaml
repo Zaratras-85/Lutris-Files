@@ -15,9 +15,9 @@ runner: wine
 script:
   files:
   - Disc: https://archive.org/download/manhunt-2-usa-pc-version/Manhunt%202%20USA%20PC%20version.zip
-  - NoCD: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt2.zip
-  - LanguagePack: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt-2_MultiText.exe
-  - UncutPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt-2/Manhunt-2_UncutMod.exe
+  - NoCD: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Manhunt-2/Manhunt2.zip
+  - LanguagePack: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Manhunt-2/Manhunt-2_MultiText.exe
+  - UncutPatch: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Manhunt-2/Manhunt-2_UncutMod.exe
   game:
     arch: win64
     exe: drive_c/Program Files (x86)/Rockstar Games/Manhunt 2/Manhunt2.exe
