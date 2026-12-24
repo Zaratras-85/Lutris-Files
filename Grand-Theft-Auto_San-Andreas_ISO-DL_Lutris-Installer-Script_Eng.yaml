@@ -73,11 +73,11 @@ script:
         fi
         rm -rf "$MNT_DIR" "$CACHE/gta_loop_dev" "$CACHE/gta_mount_point" "$CACHE/gta_iso_src"
   - move:
-      description: Patche gta_sa.exe...
+      description: Patching gta_sa.exe...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/gta_sa.exe
       src: NoCD
   - extract:
-      description: Installiere Ultimate ASI Loader...
+      description: Installing Ultimate ASI Loader...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/
       file: ASI_Loader
   - extract:
@@ -85,7 +85,7 @@ script:
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/
       file: ModLoader
   - extract:
-      description: Installiere SilentPatch...
+      description: Installing SilentPatch...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/SilentPatchSA/
       file: SilentPatch
   - extract:
@@ -93,14 +93,14 @@ script:
       dst: $CACHE/
       file: WidescreenFix
   - copy:
-      description: Installiere Widescreen Fix...
+      description: Installing Widescreen Fix...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/WidescreenFix/
       src: $CACHE/scripts/GTASA.WidescreenFix.asi
   - copy:
-      description: Installiere Widescreen Fix...
+      description: Installing Widescreen Fix...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/WidescreenFix/
       src: $CACHE/scripts/GTASA.WidescreenFix.ini
   - copy:
-      description: Installiere Widescreen Fix HOR+...
+      description: Installing Widescreen Fix HOR+...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/GTA San Andreas/modloader/WidescreenFix/
       src: WidescreenFixHOR
