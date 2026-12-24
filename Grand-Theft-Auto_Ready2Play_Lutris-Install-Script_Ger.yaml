@@ -16,8 +16,8 @@ notes: "### Setze in Lutris wine-ge-8-26-x86_64 bevor du dieses Script ausführs
 runner: wine
 script:
   files:
-  - ini: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto/ddraw.zip
-  - gtasetup: https://github.com/Zaratras-85/Lutris-Files/releases/download/v20251118Hf/GTA.R2P.v20251118Hf.zip
+  - ini: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto/ddraw.zip
+  - gtasetup: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v20251118Hf/GTA.R2P.v20251118Hf.zip
   game:
     exe: drive_c/Program Files (x86)/Rockstar Games/Grand Theft Auto/GTA_Intro.exe
     launch_configs:
