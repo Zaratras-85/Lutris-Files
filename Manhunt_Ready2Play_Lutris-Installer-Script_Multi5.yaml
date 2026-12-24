@@ -28,6 +28,7 @@ script:
       name: create_prefix
       prefix: $GAMEDIR
   - extract:
+      description: Installiere 'Manhunt'...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt
       src: Data
   - move:
@@ -40,9 +41,11 @@ script:
       name: wineexec
       prefix: $GAMEDIR
   - extract:
+      description: Installiere Widescreen Fix...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt
       src: Widescreen
   - extract:
+      description: Installiere Widescreen Fix...
       dst: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt
       src: Frontend
   wine:
