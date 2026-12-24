@@ -25,6 +25,6 @@ script:
         dst: $GAMEDIR/devilutionx.AppImage
     - chmodx: $GAMEDIR/devilutionx.AppImage
     - extract:
-        description: Installiere 'Diablo-Hellfire' Archiv...
+        description: Installiere 'Diablo-Hellfire'...
         dst: $GAMEDIR/
         src: Data
