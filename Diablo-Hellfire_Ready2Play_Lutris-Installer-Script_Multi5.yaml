@@ -15,13 +15,16 @@ script:
     - AppImage: https://github.com/diasurgical/DevilutionX/releases/download/1.5.5/devilutionx-linux-x86_64.appimage
     - Data: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v1.0.0/Diablo-Hellfire.zip
   game:
+    description: Erstelle Wine prefix...
     exe: $GAMEDIR/devilutionx.AppImage
     working_dir: $GAMEDIR
   installer:
     - move:
+        description: Verschiebe DevolutionX...
         src: AppImage
         dst: $GAMEDIR/devilutionx.AppImage
     - chmodx: $GAMEDIR/devilutionx.AppImage
     - extract:
+        description: Entpacke 'Diablo-Hellfire' Archiv...
         dst: $GAMEDIR/
         src: Data
