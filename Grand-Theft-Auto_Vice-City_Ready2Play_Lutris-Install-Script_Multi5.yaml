@@ -18,7 +18,7 @@ notes: "### Setze 'wine-ge-8-26-x86_64' bevor du das Script ausführst ###\r
 runner: wine
 script:
   files:
-  - GameFile: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v1.0.1/GTA-VC.zip
+  - Data: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v1.0.1/GTA-VC.zip
   - SilentPatch: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/SilentPatch.zip
   - SilentPatchDDraw: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/SilentPatchDDraw.zip
   - GInput: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto_Vice-City/GInput.zip
@@ -37,7 +37,7 @@ script:
   - extract:
       description: Entpacke Spieldateien...
       dst: $CACHE/game_files
-      src: GameFile
+      src: Data
   - task:
       description: Installiere Grand Theft Auto Vice City...
       executable: $CACHE/game_files/setup.exe
