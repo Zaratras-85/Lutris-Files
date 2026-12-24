@@ -13,7 +13,7 @@ runner: linux
 script:
   files:
     - AppImage: https://github.com/diasurgical/DevilutionX/releases/download/1.5.5/devilutionx-linux-x86_64.appimage
-    - GameFiles: https://github.com/Zaratras-85/Lutris-Files/releases/download/v1.0.0/Diablo-Hellfire.zip
+    - GameFiles: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v1.0.0/Diablo-Hellfire.zip
   game:
     exe: $GAMEDIR/devilutionx.AppImage
     working_dir: $GAMEDIR
