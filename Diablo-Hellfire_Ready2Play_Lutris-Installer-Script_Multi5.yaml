@@ -20,11 +20,11 @@ script:
     working_dir: $GAMEDIR
   installer:
     - move:
-        description: Verschiebe DevolutionX...
+        description: Installiere DevolutionX...
         src: AppImage
         dst: $GAMEDIR/devilutionx.AppImage
     - chmodx: $GAMEDIR/devilutionx.AppImage
     - extract:
-        description: Entpacke 'Diablo-Hellfire' Archiv...
+        description: Installiere 'Diablo-Hellfire' Archiv...
         dst: $GAMEDIR/
         src: Data
