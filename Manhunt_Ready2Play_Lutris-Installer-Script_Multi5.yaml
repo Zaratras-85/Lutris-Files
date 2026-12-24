@@ -14,10 +14,10 @@ notes: "### Setze wine-ge-8-26-x86_64 bevor du das Script ausführst. ###\r
 runner: wine
 script:
   files:
-    - GameFile: https://github.com/Zaratras-85/Lutris-Files/releases/download/v2.1/Manhunt.zip
-    - Patch_2.1: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt/Patch_2.1.exe
-    - Widescreen: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt/WidescreenFix.zip
-    - Frontend: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Manhunt/Frontend.zip
+    - GameFile: https://github.com/Zaratras-85/Lutris-Installer-Script/releases/download/v2.1/Manhunt.zip
+    - Patch_2.1: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Manhunt/Patch_2.1.exe
+    - Widescreen: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Manhunt/WidescreenFix.zip
+    - Frontend: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Manhunt/Frontend.zip
   game:
     exe: drive_c/Program Files (x86)/Rockstar Games/Manhunt/manhunt.exe
     prefix: $GAMEDIR
