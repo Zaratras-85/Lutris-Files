@@ -17,10 +17,10 @@ script:
   - Disc1: https://archive.org/download/redump_pc_G-3/Grand%20Theft%20Auto%20III%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29%20%28Install%29.7z
   - Disc2: https://archive.org/download/redump_pc_G-3/Grand%20Theft%20Auto%20III%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29%20%28Play%29.7z
   - Tools: https://github.com/legluondunet/mlls-tools/raw/refs/heads/master/cdrtools/bchunk.7z
-  - SilentPatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/SilentPatch.zip
-  - Widescreen: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/WidescreenFix.zip
-  - GInput: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/GInput.zip
-  - GamePatch: https://github.com/Zaratras-85/Lutris-Files/raw/refs/heads/main/Grand-Theft-Auto-3/Patch_v1.1.zip
+  - SilentPatch: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto-3/SilentPatch.zip
+  - Widescreen: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto-3/WidescreenFix.zip
+  - GInput: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto-3/GInput.zip
+  - GamePatch: https://github.com/Zaratras-85/Lutris-Installer-Script/raw/refs/heads/main/Grand-Theft-Auto-3/Patch_v1.1.zip
   game:
     exe: drive_c/Program Files (x86)/Rockstar Games/GTAIII/gta3.exe
     prefix: $GAMEDIR
