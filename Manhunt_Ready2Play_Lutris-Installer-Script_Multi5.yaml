@@ -36,7 +36,7 @@ script:
       src: Patch_2.1
   - task:
       arch: win64
-      description: Wende an Patch 2.1...
+      description: Anwenden Patch 2.1...
       executable: $GAMEDIR/drive_c/Program Files (x86)/Rockstar Games/Manhunt/Patch_2.1.exe
       name: wineexec
       prefix: $GAMEDIR
